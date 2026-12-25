@@ -1,0 +1,76 @@
+﻿LinkGuard   /   The Second Visit
+素材与参考来源
+
+往届原型视频  AxonGuard by FiberScope-X
+使用选段时已去声、裁切、调色和变速。旧版硬件及测试台归入 FiberScope-X 往届项目档案。行业示意画面不代表案例原址或合作客户。
+项目原图  3D_PCB.png、pcb.jpg、光.jpg、pcb.png
+项目资料  FiberScope-X _ Feedback _ Conrad Challenge.pdf
+新制图形  LinkGuard 标志、光路动画、情景界面、试验设计、试点测算均为本次重剪制作。
+
+短片图片来源   /   原文件保存在团队素材库
+
+Rear_of_rack_at_NERSC_data_center_-_closeup.jpg
+Derrick Coetzee  •  CC0 1.0  •  成片使用，画面裁切、调色、推近
+https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center_-_closeup.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Front_of_server_racks_at_NERSC.jpg
+Derrick Coetzee  •  CC0 1.0  •  成片使用，画面裁切、调色、推近
+https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Rear_of_rack_at_NERSC_data_center.jpg
+Derrick Coetzee  •  CC0 1.0  •  成片使用，画面裁切、调色、推近
+https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+UPS_Power_Management_Module,_racks_with_network_cabling_in_NERSC_data_center.jpg
+Derrick Coetzee  •  CC0 1.0  •  成片使用，画面裁切、调色、推近
+https://commons.wikimedia.org/wiki/File:UPS_Power_Management_Module%2C_racks_with_network_cabling_in_NERSC_data_center.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Technician_with_laptop_working_on_server_rack_at_NERSC.jpg
+Derrick Coetzee  •  CC0 1.0  •  成片使用，画面裁切、调色、推近
+https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Frontier_Supercomputer_(1).jpg
+Oak Ridge Leadership Computing Facility at ORNL  •  CC BY 2.0  •  仅备选，未剪入影片，保留原图
+https://commons.wikimedia.org/wiki/File:Frontier_Supercomputer_%281%29.jpg
+https://creativecommons.org/licenses/by/2.0/
+
+LC-optical-fiber-connector-hdr-0a.jpg
+Adamantios  •  CC BY-SA 3.0  •  仅备选，未剪入影片，保留原图
+https://commons.wikimedia.org/wiki/File:LC-optical-fiber-connector-hdr-0a.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Fiber_optic_illuminated.jpg
+Hustvedt  •  CC BY-SA 3.0  •  仅备选，未剪入影片，保留原图
+https://commons.wikimedia.org/wiki/File:Fiber_optic_illuminated.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+X2_vs_SFP+_optical_transceiver.jpg
+Martijn Boer  •  Public Domain Mark 1.0  •  成片使用，画面裁切、调色、推近
+https://commons.wikimedia.org/wiki/File:X2_vs_SFP%2B_optical_transceiver.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+研究案例与潜在客户线索   /   沿用商业计划书参考文献编号
+
+[3] K. Qian et al., Alibaba HPN: A Data Center Network for Large Language Model Training, ACM SIGCOMM 2024, §§2.3 and 10.
+https://ennanzhai.github.io/pub/sigcomm24-hpn.pdf
+
+[5] Microsoft Research and University of Washington, Understanding and Mitigating Packet Corruption in Data Center Networks, ACM SIGCOMM 2017, §5.2.
+https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/CorrOpt_SIGCOMM2017.pdf#page=9
+
+[7] China Government Procurement Network, Shanghai Astronomical Observatory ET Data Center hardware award, Aug. 19, 2026, §IV.
+https://www.ccgp.gov.cn/cggg/zygg/zbgg/202608/t20260819_27163123.htm
+
+[11] China Government Procurement Network, Zhejiang Sci-Tech University cluster warranty and maintenance award, Sept. 2, 2025, §§IV and X.
+https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202509/t20250902_25279647.htm
+
+内容边界
+凌晨来电、A17 至 B06、告警读数和现场复测为情景演示。0.8 dB 来自假设的变化量之差，不能据此断定故障位置。理想模型中两处各分出 1% 光功率，主路保留 0.99 × 0.99 = 98.01%，对应损耗约 0.087 dB。实际插损、接收余量、高速信号完整性、振动灵敏度、长期稳定性和盲测收益仍需验证。
+公开采购公告仅用于筛选拟接洽对象。12,000 元、7,200 元、40% 毛利率和 60 小时回本门槛均为试点假设，尚无成交或实际节省工时的证明。
+
+网站图片
+实物板、手持分光器、光纤接线、焊接照片和 PCB 布线图、蓝色设计渲染由团队提供。图纸与实物分别标注。原理图节选与实验短片截自往届原片。单通道电路说明依据 AxonGuard Optical Power V2 的 CH1 台架设计草案。

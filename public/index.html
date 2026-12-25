@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#03091b">
+<title>LinkGuard — Optical link diagnostics for AI data centers</title>
+<meta name="description" content="Explore LinkGuard’s optical monitoring circuit, bench footage and proposed two-end diagnostic workflow for AI data centers. A Conrad Challenge student project.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z" fill="currentColor"/></symbol>
+<symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></symbol>
+</svg>
+<header><div class="wrap row">
+<a href="#overview" class="logo"><img src="assets/mark.svg" alt="">LinkGuard</a>
+<nav id="nav"><a href="#overview" data-zh="概览">Overview</a><a href="#hardware" data-zh="电路设计">Hardware</a><a href="#experiments" data-zh="实验记录">Experiments</a><a href="#science" data-zh="诊断原理">Science</a><a href="#team" data-zh="团队">Team</a></nav>
+<div class="actions row"><button id="lang" aria-label="Switch to Chinese"><svg><use href="#world"/></svg><span>中文</span></button>
+<a href="#pilot" class="border"><span data-zh="试点合作">Pilot inquiry</span><svg class="up"><use href="#arrow"/></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg><path d="M2 5H22M2 12H22M2 19H22"/></svg></button></div>
+</div></header>
+<main>
+<section id="overview" class="dark" aria-label="LinkGuard">
+<div id="scene"><img class="heroimg" src="assets/benchboard-wide.jpg" alt="" fetchpriority="high"></div>
+<div class="wrap hero">
+<div class="intro">
+<h1 aria-live="polite"><span id="line1">See the signal.</span><br><em id="line2">Find the fault.</em></h1>
+<p id="deck">LinkGuard helps AI data center teams decide where to check first when a fiber link degrades.</p>
+<div class="buttons"><a class="cta" id="explore" href="#hardware"><span>Explore hardware</span><svg class="down"><use href="#arrow"/></svg></a><button class="film"><i><svg><use href="#play"/></svg></i><span data-zh="观看短片">Watch film</span><small>04:47</small></button></div>
+</div>
+<div class="herofoot row"><div class="track"><b>Conrad Challenge</b><span>/</span><span data-zh="互联网与安全">Cyber Technology and Security</span></div>
+<div class="controls row"><div><b id="idx">01</b><span></span>03</div><button class="circle" aria-label="Previous slide" id="prev"><svg class="left"><use href="#arrow"/></svg></button><button class="circle" aria-label="Next slide" id="next"><svg><use href="#arrow"/></svg></button></div></div>
+</div>
+</section>
+<section class="wrap section" id="hardware">
+<div class="row heading"><div><div class="label" data-zh="电路设计 · AxonGuard 往届原型">Hardware · AxonGuard archive</div>
+<h2 data-zh="拆解光纤监测原型">Inside the prototype</h2></div>
+<div class="tabs" role="group" aria-label="Board views">
+<button aria-pressed="true" data-zh="实物板">Board photo</button><button data-zh="PCB 布线">PCB layout</button><button data-zh="原理图">Schematic</button><button data-zh="三维设计">3D design</button>
+</div></div>
+<div class="split">
+<div>
+<div class="stage"><div id="board"><img src="assets/assembly-wide.jpg" alt="AxonGuard sensor board" id="pcb"></div>
+<button class="expand" aria-label="Expand image"><svg><use href="#expand"/></svg></button></div>
+<div class="caption row"><span id="legend"></span><a href="assets/assembly.jpg" id="original" target="_blank" rel="noopener"><span data-zh="查看原图">Full size</span> ↗</a></div>
+</div>
+<div id="parts"></div></div>
+<details><summary data-zh="下一版电路如何读取光功率？">How will the next circuit read optical power?</summary>
+<p data-zh="新设计先验证一个通道。光电探测器输出电流，跨阻放大器将其转换为电压，ADS1115 采样后通过 I²C 传给外部 ESP32-S3。我们还要验证探测器引脚、增益、电源噪声和模数转换范围。">Our next bench design starts with one channel. A photodetector feeds a transimpedance amplifier, which converts current to voltage. An ADS1115 digitizes the reading for an external ESP32-S3 over I²C. Detector pinout, gain, supply noise and input range still need bench checks.</p>
+<div class="flow"><span>PD_SUM</span>→<span>TIA_OUT</span>→<span>ADS1115</span>→<span>ESP32-S3</span></div></details>
+</section>
+<section class="wrap section" id="experiments">
+<div class="label" data-zh="实验记录">Experiments</div>
+<h2 data-zh="实验台上的光纤与电路">At the test bench</h2>
+<div class="split">
+<div><div class="player"><video controls playsinline muted preload="none" id="bench" poster="assets/bench3.jpg" src="assets/bench.mp4" aria-label="AxonGuard bench footage"></video><button id="playbench" aria-label="Play experiment"><svg><use href="#play"/></svg></button></div>
+<div class="caption row"><span data-zh="FiberScope-X 原型实拍 · 无声">FiberScope-X archive · Silent footage</span><a href="assets/fiber.jpg" target="_blank" rel="noopener"><span data-zh="查看接线照片">Wiring photo</span> ↗</a></div></div>
+<div><h3 data-zh="实验片段">Chapters</h3>
+<div class="chapters"></div>
+<p class="fine" data-zh="这些镜头记录了实验操作。振动灵敏度、误报率和长期稳定性仍待定量验证。">The footage documents the setup and handling. We still need to measure vibration sensitivity, false alarms and long-term stability.</p></div>
+</div><div id="photos"></div></section>
+<section class="dark section" id="science"><div class="wrap duo">
+<div><div class="label" data-zh="诊断原理 · 示例读数">Science · Illustrative readings</div>
+<h2 data-zh="同样的功率下降，先查哪里？">Same drop. Where do you look first?</h2>
+<p data-zh="假设 B06 的接收光功率相对交付时下降 0.9 dB。切换 A17 的发射读数，看看首查方向怎么变。">At B06, received power is 0.9 dB below the handover baseline. Change the transmitter reading at A17 to see how the first check changes.</p>
+<div class="switch"><button aria-pressed="true" data-zh="光路损耗">Path loss</button><button aria-pressed="false" data-zh="发射端下降">Transmitter drop</button><button aria-pressed="false" data-zh="时钟错位">Clock drift</button></div>
+</div>
+<div class="analysis" aria-live="polite"><div class="row"><b>A17 → B06</b><small data-zh="相对基线的变化">Change from baseline</small></div>
+<div class="meter"><div class="row"><span data-zh="发射端">Transmitter</span><b id="tx"></b></div><div><i></i></div></div>
+<div class="meter"><div class="row"><span data-zh="接收端">Receiver</span><b>−0.9 dB</b></div><div><i></i></div></div>
+<h3 id="delta"></h3><p id="answer"></p></div>
+</div></section>
+<section id="proof" class="wrap section">
+<div class="label" data-zh="验证计划">Validation plan</div><h2 data-zh="多加一块板，值得吗？">Does the sensor earn its place?</h2>
+<p class="lead" data-zh="在一次公开记录的维修中，技术人员清洁并重新插拔两次，第三次换掉光纤才修好。我们想验证，保存交付基线和故障前后的读数，能否帮助夜班工程师第一次就查对方向。">In one documented repair, technicians cleaned and reseated the connection twice. On the third attempt they replaced the fiber and fixed the fault. Could a handover record and readings from around the incident help the next shift choose a better first check?</p>
+<a class="source" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/CorrOpt_SIGCOMM2017.pdf#page=9" target="_blank" rel="noopener">CorrOpt · SIGCOMM 2017, §5.2 ↗</a>
+<div class="compare">
+<article><span data-zh="A 组 · 对照">A / Control</span><h3 data-zh="厂商告警">Vendor alerts</h3><p data-zh="工程师只看现有告警，为匿名工单选择第一项检查。">Engineers use existing alerts to pick a first check for each anonymized ticket.</p></article>
+<article><span data-zh="B 组 · 增加档案">B / Add history</span><h3 data-zh="双端读数">Both endpoints</h3><p data-zh="再提供配对端口、光模块编号、交付基线和时间同步的故障回放。">Add paired ports, module IDs, the handover baseline and a time-aligned incident replay.</p></article>
+<article><span data-zh="C 组 · 增加硬件">C / Add hardware</span><h3 data-zh="独立光学测量">Independent sensing</h3><p data-zh="仅在获准的测试链路两端各分出约 1% 的光，同时记录噪声、温度和振动。">On approved test links, sample about 1% of the light at each end. Record noise, temperature and vibration alongside power.</p></article>
+</div>
+<details><summary data-zh="怎样判断额外的传感器是否有用？">How will we judge the blind test?</summary><p data-zh="让三组工程师在不知道维修结论的条件下判断相同案例。由独立评审对照实际维修记录，比较首次判断正确率、误升级、暂缓判断和总耗时，计入安装时间。只有 C 组相对 B 组有明确收益，才考虑加装硬件。">All three groups will review the same cases without seeing the repairs. Independent reviewers will compare first checks with verified repair records, counting errors, deferrals and elapsed time including installation. We will only propose sensors where C improves on B.</p></details>
+<details><summary data-zh="分光会削弱高速链路吗？">What does tapping the fiber cost in signal?</summary><p data-zh="两个理想的 99∶1 分光点使主路保留 98.01% 光功率，理论损耗约 0.087 dB。实际新增插损仍需测量。我们计划比较安装前后的接收余量、纠错前误码率和不可纠正错误，长期跟踪漂移，并用可控振动和背景干扰验证灵敏度。">Two ideal 99:1 taps leave 98.01% of the optical power, a theoretical loss of about 0.087 dB. Actual insertion loss requires measurement. We plan to compare receiver margin, pre-FEC bit error rate and uncorrectable errors with and without taps, track drift over time and test controlled vibration against background noise.</p></details>
+</section>
+<section id="team" class="wrap section">
+<div class="mission"><div class="label" data-zh="使命">Mission</div>
+<h2 data-zh="让第一次到场就有方向。">Make the first visit count.</h2>
+<p class="lead" data-zh="上一届评委问，监测装置会不会削弱它保护的链路？这个问题让我们把起点提前到交付日。先记录链路健康时的状态，只有在读数无法解释故障时，才考虑增加传感器。">Our judges asked if a sensor could weaken the link it protects. That question moved our starting point back to handover day. We want engineers to know what a healthy link looked like before they decide whether to add a sensor.</p></div>
+<div class="label" data-zh="团队">Team</div><h2 data-zh="认识 LinkGuard 团队">The LinkGuard team</h2>
+<div class="people">
+<div><b>Li Haolang</b><span data-zh="队长 · 产品与试点">Captain · Product & pilots</span></div>
+<div><b>Luo Yingying</b><span data-zh="商业策略">Commercial strategy</span></div>
+<div><b>Luo Longlong</b><span data-zh="光学硬件">Optical hardware</span></div>
+<div><b>Chen Yisheng</b><span data-zh="遥测与系统">Telemetry & systems</span></div>
+<div><b>Chen Tianhao</b><span data-zh="软件与验证">Software & validation</span></div>
+</div>
+</section>
+<section id="pilot" class="section"><div class="wrap duo">
+<div><div class="label" data-zh="试点合作">Pilot inquiry</div>
+<h2 data-zh="带来一张跑了两趟的工单。">Bring us a ticket that took two visits.</h2>
+<p data-zh="我们希望与一家负责 AI 集群交付和维保的集成商，在一个站点复盘匿名案例。第一步只看已有记录，无需改动在线链路。">We’re seeking one integrator and one site to review an anonymized repair in an AI cluster. We’ll start with existing records and leave live links untouched.</p></div>
+<form id="inquiry"><label><span data-zh="姓名">Name</span><input required maxlength="80" autocomplete="name" name="person"></label>
+<label><span data-zh="机构">Organization</span><input required maxlength="100" autocomplete="organization" name="org"></label>
+<label class="wide"><span data-zh="联系邮箱">Email</span><input required type="email" name="email" autocomplete="email"></label>
+<label class="wide"><span data-zh="想验证的问题（勿填敏感信息）">What would you test? Omit sensitive details.</span><textarea name="question" maxlength="1000" rows="2" required></textarea></label>
+<div class="wide"><button class="cta" type="submit"><span data-zh="下载试点申请书">Download inquiry</span> <svg class="down"><use href="#arrow"/></svg></button>
+<p role="status" data-zh="仅在本机生成文件，请自行转交团队。">Creates a local file for you to share. Nothing is sent.</p></div></form></div></section>
+</main>
+<footer class="dark"><div class="wrap row"><a class="logo" href="#overview"><img src="assets/mark.svg" alt="">LinkGuard</a><span>Conrad Challenge · Cyber Technology and Security</span><a href="assets/sources.txt" target="_blank" rel="noopener" data-zh="来源与署名 ↗">Sources & credits ↗</a></div></footer>
+<dialog id="film" aria-label="The Second Visit"><div class="row"><b data-zh="第二次上门 · 双语字幕无声版">The Second Visit · Silent film with subtitles</b><button aria-label="Close" class="circle close"><svg><use href="#x"/></svg></button></div><video controls playsinline preload="none" poster="assets/title.png" src="assets/film.mp4"></video></dialog>
+<dialog id="zoom" aria-label="Hardware"><div class="row"><b></b><button aria-label="Close" class="circle close"><svg><use href="#x"/></svg></button></div><img alt=""><a id="full" target="_blank" rel="noopener" data-zh="打开大图 ↗">Full size ↗</a></dialog>
+</body></html>
